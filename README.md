@@ -11,9 +11,11 @@ Rather than relying on static permissions or perimeter-only defenses, this archi
 
 [ On-Premises AD DS (DC01) ]                 [ Microsoft Entra ID P2 Tenant ]
 +--------------------------+                 +----------------------------------------+
+
 | User Attributes          | ===(Sync)=====> | 1. Dynamic Groups & Auto-Licensing     |
 | (Department = Finance)   |                 | 2. Conditional Access (Hybrid Join)    |
 +--------------------------+                 | 3. Privileged Identity Mgmt (JIT PIM)  |
-| 4. Identity Protection (Risk Policies) |
+
+                                             | 4. Identity Protection (Risk Policies) |
 [ Hybrid Endpoint (Client01) ] <=(Trusted)== +----------------------------------------+
 [ Untrusted Host / Tor IP ]  <==(Blocked)==X
