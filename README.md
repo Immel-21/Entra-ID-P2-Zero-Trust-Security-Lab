@@ -31,8 +31,9 @@ Rather than relying on static permissions or perimeter-only defenses, this archi
 * **How It Works:** Created a dynamic security group (`Dyn-Finance-Department`) governed by the membership rule `(user.department -eq "Finance")` and bound **Microsoft Entra ID P2** licenses directly to the group.
 * **Hybrid Integration:** Updating a user's `Department` attribute to `Finance` in on-premises Active Directory (`DC01`) and triggering a Delta Sync (`Start-ADSyncSyncCycle -PolicyType Delta`) automatically provisions the user into the cloud security group and assigns their P2 license without administrative intervention.
 
-> **[PLACE SCREENSHOT HERE: Dynamic group membership rule and auto-populated Finance members]**
-> *Filename recommendation: `images/01-dynamic-group-licensing.png`*
+![Dynamic group](Evidences/01-dynamic-group-licensing.PNG)
+
+![Dynamic group](Evidences/01.1-dynamic-group-licensing.PNG)
 
 ---
 
@@ -44,11 +45,9 @@ Rather than relying on static permissions or perimeter-only defenses, this archi
   * **Authorized Endpoint (`Client01`):** Domain-joined and Hybrid Entra Joined workstation authenticated seamlessly via its Primary Refresh Token (PRT).
   * **Unauthorized Endpoint (Personal Host PC):** Unregistered device logins were intercepted and blocked at the identity layer (**Error Code `53003`**).
 
-> **[PLACE SCREENSHOT HERE: Conditional Access policy configuration showing Hybrid Join grant control]**
-> *Filename recommendation: `images/02-conditional-access-policy.png`*
+![CA](Evidences/02-conditional-access-policy.PNG)
 
-> **[PLACE SCREENSHOT HERE: Microsoft sign-in block screen showing Error Code 53003 and Device state: Unregistered]**
-> *Filename recommendation: `images/03-ca-untrusted-device-blocked.png`*
+![CA](Evidences/03-ca-untrusted-device-blocked.PNG)
 
 ---
 
@@ -58,8 +57,7 @@ Rather than relying on static permissions or perimeter-only defenses, this archi
 * **How It Works:** Converted permanent administrative roles (such as *User Administrator*) for technician accounts (`helpdesk`) into **Eligible** assignments inside **Microsoft Entra Privileged Identity Management (PIM)**.
 * **Activation Controls:** Configured role activation settings to require Multi-Factor Authentication (MFA), a documented business justification, and a strict **1-hour maximum activation duration**, after which elevated permissions automatically revoke.
 
-> **[PLACE SCREENSHOT HERE: PIM active role assignment countdown or audit log displaying business justification]**
-> *Filename recommendation: `images/04-pim-role-activation.png`*
+![PIM](Evidences/04-pim-role-activation.PNG)
 
 ---
 
@@ -69,8 +67,7 @@ Rather than relying on static permissions or perimeter-only defenses, this archi
 * **Policy Configuration (`CA02-Block-High-Signin-Risk`):** Configured a risk-based Conditional Access policy targeting synced corporate groups to automatically **Block access** whenever a login exhibits **Medium or High Sign-in Risk**.
 * **Adversarial Simulation:** Simulated an anonymous attacker login using the **Tor Browser** (routing traffic through an IPv6 Tor exit node). Entra ID Protection identified the anonymous proxy vector in real time, enforced the block (**Error Code `53003`**), and logged the telemetry under **Risky sign-ins** and **Sign-in logs**.
 
-> **[PLACE SCREENSHOT HERE: Entra Sign-in logs / Troubleshooting details showing the blocked Tor IPv6 address and Conditional Access failure status]**
-> *Filename recommendation: `images/05-identity-protection-tor-block.png`*
+![CA02](Evidences/05-identity-protection-risky-signin.PNG)
 
 ---
 
